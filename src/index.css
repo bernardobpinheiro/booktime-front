@@ -1,0 +1,131 @@
+/* src/index.css (TEMA ESCURO PADRÃO) */
+
+/* Paleta de Cores Escuras */
+:root {
+    /* --- Variáveis Globais de Cor --- */
+    --color-background-dark: #1e1e1e;    /* Fundo Principal (Preto Acinzentado Escuro) */
+    --color-background-medium: #2d2d2d;  /* Fundo de Header/Cards */
+    --color-text-light: #f0f0f0;         /* Texto Claro (Branco Suave) */
+    --color-highlight: #64b5f6;          /* Destaque Azul/Ciano (Moderno) */
+    --color-highlight-hover: #90caf9;    
+    
+    /* --- Variáveis de Fonte e Layout --- */
+    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif; /* Fonte moderna e padrão */
+    line-height: 1.5;
+    font-weight: 400;
+    
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* 1. Reset e Fundo Principal */
+body, html, #root {
+    margin: 0;
+    padding: 0;
+    /* Aplica o Marrom Escuro no fundo */
+    background-color: var(--color-background-dark); 
+    color: var(--color-text-light); /* Texto claro para contraste */
+    min-height: 100vh;
+}
+
+/* 2. Estilos para o Main Content (Classe usada no App.jsx) */
+.app-main-content {
+    max-width: 1200px; /* Limita a largura do conteúdo principal */
+    margin: 0 auto; /* Centraliza o conteúdo */
+    padding: 20px;
+}
+
+/* 3. Títulos */
+h1 {
+    font-size: 2.8em; 
+    line-height: 1.1;
+    color: var(--color-highlight); /* Títulos em cor de destaque */
+}
+
+/* 4. Links */
+a {
+    font-weight: 500;
+    color: var(--color-highlight);
+    text-decoration: none;
+    transition: color 0.25s;
+}
+
+a:hover {
+    color: var(--color-highlight-hover); /* Destaque mais claro */
+}
+
+/* 5. Botões (Estilo Básico) */
+button {
+    border-radius: 4px;
+    border: 1px solid var(--color-highlight);
+    padding: 0.6em 1.2em;
+    font-size: 1em;
+    font-weight: 500;
+    font-family: inherit;
+    background-color: var(--color-background-medium); /* Fundo cinza médio */
+    color: var(--color-text-light);
+    cursor: pointer;
+    transition: border-color 0.25s, background-color 0.25s;
+}
+
+button:hover {
+    border-color: var(--color-highlight-hover);
+    background-color: #3d3d3d; /* Um pouco mais claro no hover */
+}
+button:focus,
+button:focus-visible {
+    outline: 4px auto var(--color-highlight);
+}
+
+header a {
+    color: var(--color-text-light); /* Texto claro para contraste */
+    font-size: 0.95em;
+    text-transform: uppercase; /* Deixa as opções em maiúsculo */
+    letter-spacing: 0.5px;
+    padding: 5px 8px; 
+}
+
+/* O link principal/logo */
+header a:first-child {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #fff !important;
+}
+
+header a:hover {
+    color: var(--color-highlight); /* Destaque azul ao passar o mouse */
+    background-color: var(--color-background-medium); /* Fundo sutil */
+    border-radius: 4px;
+}
+
+/* 2. Botão de Registro (Em Destaque, como o 'Get Started' do Letterboxd) */
+.register-button {
+    /* Cor de destaque (Verde Letterboxd/Verde Ação) */
+    background-color: #4CAF50; 
+    color: #fff !important; 
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    border: none;
+    text-transform: uppercase;
+}
+
+.register-button:hover {
+    background-color: #66BB6A;
+    text-decoration: none; 
+}
+
+/* 3. Botão de Sair (Menos Chamativo) */
+.header-logout-button {
+    /* Garante que o botão de Sair use o estilo minimalista, se não estiver usando o padrão */
+    background-color: #3d3d3d;
+    color: var(--color-text-light);
+    border: 1px solid #555;
+    padding: 8px 12px;
+}
+
+.header-logout-button:hover {
+    background-color: #444;
+}

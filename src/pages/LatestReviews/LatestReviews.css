@@ -1,0 +1,119 @@
+/* src/pages/LatestReviews/LatestReviews.css */
+
+/* Estilos de título */
+.latest-reviews-page {
+    padding-top: 20px;
+}
+
+.latest-reviews-title {
+    font-size: 2.5em;
+    color: var(--color-text-light);
+    margin-bottom: 30px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.empty-list-message {
+    text-align: center;
+    color: #888;
+    padding: 50px;
+}
+
+/* ⬅️ Estilos do Feed de Reviews */
+.reviews-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.latest-review-item {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    background-color: var(--color-background-medium);
+    border-radius: 8px;
+    border: 1px solid #333;
+    align-items: flex-start;
+}
+
+/* Coluna da Capa */
+.review-book-cover img {
+    width: 100px; /* Largura fixa para a capa no feed */
+    height: 150px;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s;
+}
+
+.review-book-cover:hover img {
+    transform: scale(1.03);
+}
+
+/* Coluna do Conteúdo */
+.review-content-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.review-meta {
+    display: flex;
+    align-items: baseline; /* Alinha o texto do usuário e data */
+    gap: 15px;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+    color: #aaa;
+    border-bottom: 1px dashed #222;
+    padding-bottom: 8px;
+}
+
+.review-username {
+    font-weight: bold;
+    color: var(--color-highlight); /* Destaque o usuário */
+    font-size: 1.1em;
+}
+
+.review-date {
+    font-style: italic;
+    font-size: 0.9em;
+}
+
+.review-book-title {
+    margin: 10px 0 5px 0;
+}
+
+.review-book-title a {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: var(--color-text-light);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.review-book-title a:hover {
+    color: var(--color-highlight);
+}
+
+.review-rating-line {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.review-stars-list {
+    display: flex;
+    gap: 2px;
+}
+
+.review-comment-text {
+    font-size: 1em;
+    line-height: 1.5;
+    color: var(--color-text-light);
+    opacity: 0.9;
+    font-style: italic;
+    padding-left: 5px;
+    border-left: 2px solid var(--color-highlight);
+}

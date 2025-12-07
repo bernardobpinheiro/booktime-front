@@ -1,0 +1,51 @@
+/* src/components/ReviewItem/ReviewItem.css (CORRIGIDO) */
+.review-item {
+    padding: 15px;
+    margin-bottom: 15px;
+    /* Usa a cor média para o fundo do item */
+    background-color: var(--color-background-medium); 
+    border-radius: 6px;
+    /* Linha de destaque para separar reviews */
+    border-left: 5px solid var(--color-highlight); 
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #333;
+}
+
+.review-username {
+    font-weight: bold;
+    font-size: 1.1em;
+    /* Usa a cor de destaque (azul/ciano) para o nome */
+    color: var(--color-highlight); 
+}
+
+/* ⬅️ Estrelas (usando DIV, não span de emoji) */
+.review-rating-stars {
+    display: flex;
+    gap: 2px;
+    /* Esta cor de fallback é importante para o SVG se estiver no CSS */
+    color: var(--color-highlight-star); 
+}
+
+.review-comment {
+    margin: 10px 0;
+    color: var(--color-text-light);
+    line-height: 1.4;
+    opacity: 0.9;
+}
+
+/* ⬅️ Estilo para a Data */
+.review-date {
+    display: block; /* Garante que ocupe a linha para alinhamento */
+    font-size: 0.85em;
+    color: #888; /* Cinza sutil para a data */
+    text-align: right;
+    margin-top: 5px;
+}

@@ -1,0 +1,39 @@
+/* src/components/FavoriteButton/FavoriteButton.css */
+
+.favorite-button {
+    /* Herda o estilo base do botão, mas adiciona personalização */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%; /* Garante que ele preencha o espaço do grid de 48% no BookDetail */
+    
+    background-color: var(--color-background-medium);
+    border: 1px solid #555;
+    color: var(--color-text-light);
+    padding: 12px 0;
+    font-size: 1em;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.favorite-button:hover:not(:disabled) {
+    background-color: #444;
+}
+
+/* Estilo quando é favorito */
+.favorite-button.favorite {
+    background-color: #e74c3c; /* Vermelho/Tom de Coração */
+    color: white;
+    border-color: #e74c3c;
+}
+
+.favorite-button.favorite:hover:not(:disabled) {
+    background-color: #c0392b;
+}
+
+.favorite-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}

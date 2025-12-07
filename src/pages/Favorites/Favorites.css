@@ -1,0 +1,30 @@
+/* src/pages/Favorites/Favorites.css */
+
+.favorites-page {
+    padding-top: 20px;
+}
+
+.favorites-title {
+    font-size: 2.5em;
+    color: var(--color-text-light);
+    margin-bottom: 30px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.empty-list-message {
+    text-align: center;
+    color: #888;
+    padding: 50px;
+}
+
+/* Reutiliza o estilo de Grid de cards */
+.book-card-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); 
+    gap: 30px; 
+    padding-top: 20px;
+}

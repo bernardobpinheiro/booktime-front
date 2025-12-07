@@ -1,0 +1,100 @@
+/* src/components/BookCard/BookCard.css (CORRIGIDO PARA MELHOR LEITURA DO TÍTULO) */
+
+/* Adiciona a cor de fundo sutil para as bordas das estrelas vazias */
+:root {
+    --color-text-light-subtle: #999; 
+}
+
+
+/* Link Wrapper para o Card */
+.book-card-link {
+    display: block; 
+    text-decoration: none;
+    color: var(--color-text-light);
+    height: 100%;
+    
+    transition: transform 0.2s, box-shadow 0.2s; 
+}
+
+/* Container Principal (o Card/Pôster) */
+.book-card-container {
+    width: 100%;
+    padding-bottom: 150%; /* Proporção de 2:3 (Altura = 150% da Largura) */
+    position: relative;
+    
+    background-color: var(--color-background-medium);
+    border-radius: 6px; 
+    overflow: hidden;
+    
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); 
+}
+
+/* Efeito de hover (passar o mouse) */
+.book-card-link:hover .book-card-container {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+}
+
+/* Imagem da Capa */
+.book-cover-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* Informações (Título, Autor, Rating) */
+.book-card-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 8px; /* Reduz o padding para dar mais espaço ao texto */
+    
+    /* Gradiente mais forte para garantir que o texto seja legível */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 40%, rgba(0, 0, 0, 0.8) 90%, rgba(0, 0, 0, 0) 100%);
+    z-index: 2; 
+    
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* ⬅️ CORREÇÃO CRÍTICA: Título do Livro */
+.book-title {
+    margin: 0;
+    font-size: 1.1em; /* Aumenta o tamanho da fonte */
+    font-weight: 700; /* Torna-o mais ousado */
+    line-height: 1.2;
+    /* Permite até 2 linhas */
+    display: -webkit-box;
+    -webkit-line-clamp: 2; 
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis; 
+    color: #fff; /* Força o branco puro no título */
+    /* background-color: rgba(0, 0, 0, 0.5); */ /* Opcional: para fundo em títulos muito longos */
+    padding-bottom: 2px;
+}
+
+/* Autor */
+.book-author {
+    margin: 0; /* Remove a margem superior */
+    font-size: 0.8em; /* Mantido pequeno e discreto */
+    opacity: 0.6;
+    color: var(--color-text-light-subtle);
+    white-space: nowrap; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+/* Estrelas de Avaliação */
+.book-rating-stars {
+    display: flex;
+    gap: 2px;
+    margin-top: 5px; /* Adiciona margem após o autor */
+}

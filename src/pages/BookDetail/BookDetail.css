@@ -1,0 +1,257 @@
+/* src/pages/BookDetail/BookDetail.css */
+
+/* Definições de cores (ajustadas para o tema escuro/Letterboxd) */
+:root {
+    --color-highlight-star: #ffc107; /* Amarelo/Dourado para Ratings (Preenchimento) */
+    --color-background-dark: #1e1e1e; 
+    --color-background-medium: #2d2d2d;
+    --color-text-light: #f0f0f0; /* Cor do texto e da borda das estrelas vazias */
+    --color-highlight: #64b5f6; /* Azul de destaque (para links e títulos) */
+    --color-highlight-hover: #90caf9;
+}
+
+
+/* 1. Layout Principal em Grid */
+.book-detail-page {
+    padding-top: 40px; 
+}
+
+.book-detail-grid {
+    display: grid;
+    /* Layout: 1 coluna de 300px para a capa, e o resto para informações */
+    grid-template-columns: 300px 1fr;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 800px) {
+    .book-detail-grid {
+        /* Empilha as colunas em telas pequenas */
+        grid-template-columns: 1fr; 
+        gap: 30px;
+    }
+
+    .cover-column {
+        /* Centraliza a capa e botões no modo mobile */
+        max-width: 300px;
+        margin: 0 auto;
+    }
+}
+
+/* 2. Estilo da Capa e Coluna de Ação (Coluna 1) */
+.cover-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.detail-cover-image {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6); 
+}
+
+/* 3. Botões de Ação */
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap; 
+    width: 100%;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+/* Base para os botões de ação */
+.action-buttons button, 
+.action-buttons .favorite-button-container {
+    flex: 1 1 48%; 
+    min-width: 130px; 
+    padding: 12px 0;
+    font-size: 1em;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* Estilo padrão do botão "Marcar como Lido" */
+.btn-read {
+    background-color: var(--color-background-medium); 
+    border: 1px solid #555;
+    color: var(--color-text-light);
+}
+
+/* ⬅️ NOVO: Estilo quando o livro está lido (estado 'read') */
+.btn-read.read {
+    background-color: #2ecc71; /* Um verde forte de sucesso */
+    border-color: #27ae60;
+    color: var(--color-background-dark); 
+}
+
+.btn-read.read:hover {
+    background-color: #3fce81;
+}
+
+.btn-read:hover {
+    background-color: #444;
+}
+
+
+/* Estilo para o botão FavoriteButton */
+.action-buttons .favorite-button-container .favorite-button {
+    /* Garante que o botão Favoritar herde as propriedades de layout do container */
+    width: 100%;
+    margin: 0;
+}
+
+
+/* Estilo para o botão de Review (se você adicionar um, usa essa cor de destaque) */
+.btn-review { 
+    background-color: var(--color-highlight); 
+    border: none;
+    color: var(--color-background-dark); 
+}
+
+.btn-review:hover {
+    background-color: var(--color-highlight-hover); 
+}
+
+
+/* 4. Informações (Coluna 2) */
+.info-column {
+    color: var(--color-text-light);
+}
+
+.book-title-detail {
+    font-size: 3em; 
+    margin-top: 0;
+    margin-bottom: 5px;
+    color: #fff; 
+}
+
+.book-author-detail {
+    font-size: 1.2em;
+    font-weight: normal;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #aaa; 
+}
+
+.author-name {
+    color: var(--color-highlight); 
+    font-weight: bold;
+}
+
+/* 5. Seção de Avaliação (Destaque Proeminente) */
+.rating-section {
+    padding: 15px 0;
+    margin-bottom: 20px;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.rating-stars-large {
+    display: flex;
+    gap: 4px;
+}
+
+.rating-text {
+    margin: 0;
+    font-size: 1.2em;
+    font-weight: 500;
+}
+
+/* ⬅️ SEÇÃO DE INFORMAÇÃO DE FORMATO */
+.format-info-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    margin-bottom: 25px;
+    color: var(--color-highlight); 
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+.format-info-section p {
+    margin: 0;
+}
+
+/* 6. Sinopse e Metadados */
+.description-section h3, .metadata-section h3 {
+    font-size: 1.5em;
+    color: var(--color-highlight);
+    border-bottom: 1px solid #222;
+    padding-bottom: 5px;
+    margin-top: 25px;
+}
+
+.description-section p {
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.metadata-section {
+    margin-top: 20px;
+    padding-top: 15px;
+    margin-bottom: 30px;
+}
+
+.metadata-section p {
+    margin: 5px 0;
+}
+
+.metadata-tag {
+    background-color: var(--color-background-medium);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-weight: bold;
+    word-break: break-word; 
+    display: inline-block;
+}
+
+
+/* 7. Seção de Reviews */
+.reviews-section {
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid #333;
+}
+
+.reviews-section h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.review-form-container {
+    padding: 20px;
+    background-color: var(--color-background-medium);
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.review-prompt {
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.login-prompt {
+    background-color: #3d3d3d;
+    padding: 15px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.login-prompt p {
+    margin: 0;
+}
+
+.login-prompt a {
+    color: var(--color-highlight);
+    font-weight: bold;
+}

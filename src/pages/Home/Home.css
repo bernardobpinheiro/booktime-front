@@ -1,0 +1,87 @@
+/* src/pages/Home/Home.css (CORRIGIDO) */
+
+/* 1. Estilo do Banner (Hero) */
+.hero-banner {
+    /* background-image será aplicado via estilo inline no HOME.JSX */
+     
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    padding: 100px 20px; 
+    margin: -20px auto 40px auto; 
+    max-width: none; 
+    
+    /* Sombra Simplificada e Efetiva */
+    box-shadow: inset 3000px 3000px 1000px rgba(0, 0, 0, 0.80), 
+                inset 3000px 3000px 1000px rgba(0, 0, 0, 0.75);
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+}
+
+/* 2. Conteúdo Centralizado do Banner */
+.hero-content {
+    max-width: 800px;
+    text-align: center;
+    color: #fff; 
+    z-index: 2; 
+}
+
+.hero-content h1 {
+    font-size: 2.8em;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: #fff; 
+}
+
+.hero-content p {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    opacity: 0.85;
+}
+
+/* 3. Botão de Chamada para Ação (CTA) */
+.hero-cta-button {
+    background-color: #4CAF50; 
+    color: #fff; 
+    border: none;
+    padding: 12px 25px;
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.25s;
+}
+
+.hero-cta-button:hover {
+    background-color: #66BB6A;
+}
+
+/* 4. Lista de Cards (Grid Responsivo) */
+.book-card-list {
+    display: grid;
+    /* ⬅️ Ajuste para mais colunas e menor tamanho (Visual Pôster) */
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); 
+    gap: 30px; 
+    padding-top: 20px;
+}
+
+/* 5. Título da Seção de Livros */
+.content-title {
+    font-size: 2em;
+    margin-top: 40px;
+    margin-bottom: 30px;
+    text-align: left;
+    color: var(--color-text-light); 
+}
+
+.book-card-list {
+    display: grid;
+    /* Colunas responsivas, a partir de 180px, como no Letterboxd */
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); 
+    gap: 30px; 
+    padding-top: 20px;
+}
